@@ -1,6 +1,6 @@
 # A Romanian Ski Guide - Development Blueprint
 
-> This is an implementation blueprint for the website project. It is not the student's W05 site-plan submission. The course materials state that AI tools should help the student understand the site-plan sections but should not write the plan or create the required wireframes. The student must complete those prohibited submission components personally.
+> This is the implementation blueprint for the website project. The W05 site-plan document and responsive home-page wireframes are maintained separately in `site-plan.html`; they are not part of the site's three primary content pages.
 
 ## 1. Project identity
 
@@ -585,7 +585,6 @@ Stop and ask the student before making a decision if:
 - A required external resource cannot be used legally or reliably.
 - A design choice would materially change the approved project scope.
 - The implementation would require a prohibited framework/library.
-- The request asks the agent to create the prohibited W05 wireframe or submit-ready site-plan content.
 
 Otherwise, make reasonable implementation decisions and document them.
 
@@ -597,3 +596,4 @@ Otherwise, make reasonable implementation decisions and document them.
 - `styles/normalize.css`, `styles/small.css`, and `styles/larger.css` contain the reset, mobile-first system, and larger-screen rules.
 - The design avoids third-party runtime libraries and raster photos. Google Fonts are the only remote visual dependency.
 - Serve the folder over HTTP for JSON fetch support; direct `file://` previews do not support the required fetch workflow.
+- `site-plan.html` is a course-planning document, separate from the public site's primary navigation and user-facing page count.

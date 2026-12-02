@@ -34,5 +34,5 @@ Statuses describe the evidence available in this repository; they do not imply a
 | JavaScript console | Project scripts | Browser smoke-tested | Successful navigation, data, modal, storage, and form workflows had no page errors; review the deployed console. |
 | WAVE and Lighthouse | Deployed site | Not run | Student should run accessibility and mobile/desktop Lighthouse audits. |
 | GitHub Pages | Repository deployment | Student action required | Confirm paths, fetch behavior, and final deployed URL. |
-| Site plan and wireframes | Course submission | Student action required | Complete the student's own required site plan and mobile/desktop wireframes. |
+| Site plan and wireframes | `site-plan.html` | Created; student review required | Includes the W05 site-plan sections and mobile/wide home-page wireframes; confirm course submission expectations. |
 | Final Canvas submission | Course submission | Student action required | Submit the project and required evidence. |

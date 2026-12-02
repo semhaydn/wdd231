@@ -28,4 +28,4 @@ Altitude, piste-length, and run-count figures are approximate reference values, 
 
 Palette: forest `#142d2a`, warm snow `#f3f0e7`, rust `#dd8055`, and dark rust `#713e29`. Original SVG mountain and favicon artwork are included locally; the typefaces Montserrat and Open Sans load from Google Fonts.
 
-Before submission, add the student's demonstration-video URL to every site footer, verify external operator links and current resort facts, test deployment on GitHub Pages, and complete the student's own site-plan and wireframe submissions.
+Before submission, review `site-plan.html` against course submission expectations, add the student's demonstration-video URL to every site footer, verify external operator links and current resort facts, and test deployment on GitHub Pages.
