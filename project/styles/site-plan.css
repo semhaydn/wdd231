@@ -48,8 +48,9 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid var(--rust);
+  outline: 3px solid var(--forest);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--snow);
 }
 
 .skip-link {
@@ -370,7 +371,7 @@ a:focus-visible {
 
 .color-swatch {
   min-height: 5.2rem;
-  border: 1px solid rgb(20 45 42 / 20%);
+  border: 1px solid var(--forest-soft);
   background: var(--swatch);
 }
 
