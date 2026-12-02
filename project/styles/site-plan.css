@@ -131,9 +131,12 @@ a:focus-visible {
   margin-inline: auto;
 }
 
-.eyebrow,
+.eyebrow {
+  color: #ffb88f;
+}
+
 .section-kicker {
-  color: var(--rust);
+  color: var(--rust-dark);
 }
 
 .plan-hero h1 {
