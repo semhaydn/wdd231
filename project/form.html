@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="A Romanian Ski Guide">
+    <meta name="description" content="Review a Romanian ski resort shortlist matched to your experience, terrain, trip length, and region preferences.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Your Resort Shortlist | A Romanian Ski Guide">
+    <meta property="og:description" content="A starting shortlist for your next ski trip in the Romanian mountains.">
+    <meta property="og:image" content="images/ridge.svg">
+    <meta name="theme-color" content="#142d2a">
+    <title>Your Resort Shortlist | A Romanian Ski Guide</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/form.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="A Romanian Ski Guide home"><span class="brand-mark" aria-hidden="true">▲</span><span>A Romanian<br> Ski Guide</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">Open navigation</span></button>
+      <nav class="primary-nav" aria-label="Primary navigation"><ul id="primary-navigation"><li><a href="index.html">Home</a></li><li><a href="resorts.html">Resorts</a></li><li><a href="planning.html">Plan your trip</a></li></ul></nav>
+    </header>
+    <main id="main-content" class="result-page content-width">
+      <p class="eyebrow">Your preferences / A first shortlist</p>
+      <h1>Places to <em>look closer.</em></h1>
+      <p class="page-intro">These suggestions match the preferences you selected. Use them as a research starting point, then check current conditions and resort details before you book.</p>
+      <section class="match-summary" id="match-summary" aria-live="polite"></section>
+      <p class="load-error" id="result-error" role="alert" hidden>We couldn’t create the shortlist. Return to the planning page and try again.</p>
+      <div class="match-grid" id="match-list"></div>
+      <p class="empty-state" id="match-empty" hidden>No areas fit every selection closely. Try a different region or terrain preference.</p>
+      <a class="button button-dark result-back" href="planning.html">Adjust my preferences</a>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">▲</span><span>A Romanian<br> Ski Guide</span></a>
+        <p>A practical guide to finding your place in the Romanian mountains.</p>
+        <nav aria-label="Footer navigation"><a href="resorts.html">Resorts</a><a href="planning.html">Plan your trip</a><a href="planning.html#sources">Sources &amp; data notes</a></nav>
+      </div>
+      <div class="footer-meta">
+        <span>© <span data-current-year></span> A Romanian Ski Guide</span>
+        <span>Illustrations are original. Resort figures are approximate; check operator updates before travelling.</span>
+        <span class="video-placeholder">Demonstration video <strong>URL needed before submission</strong></span>
+        <span class="last-updated">Last updated: <time data-last-modified></time></span>
+      </div>
+    </footer>
+  </body>
+</html>

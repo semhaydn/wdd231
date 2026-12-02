@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="A Romanian Ski Guide">
+    <meta name="description" content="Plan a Romanian ski trip with practical advice on terrain, altitude, snow reports, transport, equipment, and a tailored resort shortlist.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plan a Romanian Ski Trip | A Romanian Ski Guide">
+    <meta property="og:description" content="Use a practical checklist and get a resort shortlist based on your skiing experience and trip preferences.">
+    <meta property="og:image" content="images/ridge.svg">
+    <meta name="theme-color" content="#142d2a">
+    <title>Plan a Romanian Ski Trip | A Romanian Ski Guide</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <script type="module" src="scripts/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="A Romanian Ski Guide home"><span class="brand-mark" aria-hidden="true">▲</span><span>A Romanian<br> Ski Guide</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">Open navigation</span></button>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul id="primary-navigation">
+          <li><a href="index.html">Home</a></li><li><a href="resorts.html">Resorts</a></li><li><a href="planning.html" aria-current="page">Plan your trip</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content">
+      <section class="page-hero planning-hero">
+        <div class="content-width page-hero-inner">
+          <div>
+            <p class="eyebrow">Before the first lift / A practical guide</p>
+            <h1>A good ski day<br>starts <em>before snow.</em></h1>
+            <p class="page-intro">Choose terrain for your level, check the mountain’s current conditions, and leave room for the journey. Here’s a simple way to put the pieces together.</p>
+          </div>
+          <div class="page-hero-stamp" aria-hidden="true"><span>PLAN</span><span>CHECK · CHOOSE<br>THEN GO</span></div>
+        </div>
+      </section>
+      <section class="planning-guide content-width" aria-labelledby="planning-guide-title">
+        <div class="guide-intro">
+          <p class="section-kicker"><span>01</span> The trip, in five moves</p>
+          <h2 id="planning-guide-title">Plan for the <em>mountain you want.</em></h2>
+        </div>
+        <div class="planning-steps">
+          <article class="planning-step"><span class="step-index">01</span><div><h3>Match terrain to your day</h3><p>Beginners benefit from a dedicated learning zone and gentler pistes. Confident skiers may want a wider mix of runs. Check a current piste map and lesson availability directly with the operator.</p></div></article>
+          <article class="planning-step"><span class="step-index">02</span><div><h3>Choose a trip length that fits</h3><p>For a weekend, factor in driving time, parking, and how early lifts open. For a longer stay, compare terrain variety and nearby non-ski activities as well as the headline piste length.</p></div></article>
+          <article class="planning-step"><span class="step-index">03</span><div><h3>Check altitude and conditions</h3><p>Higher terrain can feel colder and windier, and altitude alone does not guarantee good snow. Read the latest snow report, lift status, and forecast a day or two before you leave.</p></div></article>
+          <article class="planning-step"><span class="step-index">04</span><div><h3>Sort the journey and your stay</h3><p>Compare the resort’s official travel advice with your route. In winter, allow extra time for mountain roads. Check accommodation distance from lifts, parking, and whether local transport is running.</p></div></article>
+          <article class="planning-step"><span class="step-index">05</span><div><h3>Pack for changing weather</h3><p>Bring warm layers, waterproof outerwear, gloves, eye protection, and sunscreen. Confirm rental availability and helmet rules with the resort or rental shop before travelling.</p></div></article>
+        </div>
+      </section>
+      <section class="checklist-section" aria-labelledby="checklist-title">
+        <div class="content-width checklist-grid">
+          <div><p class="section-kicker"><span>02</span> A useful last look</p><h2 id="checklist-title">Before you <em>leave.</em></h2><p class="checklist-lead">A saved forecast is not a snow report. Re-check the essentials as your trip gets close.</p></div>
+          <ul class="checklist">
+            <li><span aria-hidden="true">✓</span> Current snow and lift-status update</li>
+            <li><span aria-hidden="true">✓</span> Road and weather forecast for your route</li>
+            <li><span aria-hidden="true">✓</span> Lift pass, lesson, and rental details</li>
+            <li><span aria-hidden="true">✓</span> Accommodation and parking confirmation</li>
+            <li><span aria-hidden="true">✓</span> Helmet, layers, gloves, and eye protection</li>
+            <li><span aria-hidden="true">✓</span> A flexible plan if conditions change</li>
+          </ul>
+        </div>
+      </section>
+      <section class="matcher-section content-width" aria-labelledby="matcher-title">
+        <div class="matcher-copy">
+          <p class="section-kicker"><span>03</span> Your starting shortlist</p>
+          <h2 id="matcher-title">Let your preferences<br>point the way.</h2>
+          <p>Choose your experience, terrain, trip length, and region. We’ll compare them with the guide’s resort data and suggest a few places to research further.</p>
+          <p class="small-print">This is a planning aid—not a live conditions report or a substitute for checking resort information.</p>
+        </div>
+        <form class="planner-form" action="form.html" method="get">
+          <div class="form-heading"><span>THE RESORT MATCHER</span><span>4 QUICK CHOICES</span></div>
+          <div class="field">
+            <label for="experience">Your skiing experience</label>
+            <select id="experience" name="experience" required>
+              <option value="">Choose one</option><option value="beginner">New to skiing</option><option value="intermediate">Comfortable on blue and red runs</option><option value="advanced">Confident on steep terrain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="terrain">Terrain you’d like</label>
+            <select id="terrain" name="terrain" required>
+              <option value="">Choose one</option><option value="gentle">Gentler slopes and learning areas</option><option value="varied">A varied mix of pistes</option><option value="steep">More challenging terrain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trip">How long is your trip?</label>
+            <select id="trip" name="trip" required>
+              <option value="">Choose one</option><option value="weekend">A short weekend</option><option value="longer">Several days or more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="region">Preferred mountain region</label>
+            <select id="region" name="region" required>
+              <option value="any">I’m open to anywhere</option><option value="Southern Carpathians">Southern Carpathians</option><option value="Eastern Carpathians">Eastern Carpathians</option><option value="Western Carpathians">Western Carpathians</option><option value="Apuseni Mountains">Apuseni Mountains</option>
+            </select>
+          </div>
+          <button class="button button-accent button-wide" type="submit">Show my resort shortlist <span aria-hidden="true">↗</span></button>
+          <p class="form-privacy">No account or personal details needed. Your choices are used only to build this shortlist.</p>
+        </form>
+      </section>
+      <section class="sources-section content-width" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">A note on the <em>numbers.</em></h2>
+        <p>Resort areas, altitude, and piste-length figures in this guide are approximate reference values compiled from publicly available tourism and resort information. Boundaries, lift operations, and advertised piste totals can vary by source and season. Verify details with the resort operator before booking. No live snow, lift, or road data is provided.</p>
+        <a class="arrow-link" href="resorts.html">Compare ski areas <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">▲</span><span>A Romanian<br> Ski Guide</span></a>
+        <p>A practical guide to finding your place in the Romanian mountains.</p>
+        <nav aria-label="Footer navigation"><a href="resorts.html">Resorts</a><a href="planning.html">Plan your trip</a><a href="#sources">Sources &amp; data notes</a></nav>
+      </div>
+      <div class="footer-meta">
+        <span>© <span data-current-year></span> A Romanian Ski Guide</span>
+        <span>Illustrations are original. Resort figures are approximate; check operator updates before travelling.</span>
+        <span class="video-placeholder">Demonstration video <strong>URL needed before submission</strong></span>
+        <span class="last-updated">Last updated: <time data-last-modified></time></span>
+      </div>
+    </footer>
+  </body>
+</html>

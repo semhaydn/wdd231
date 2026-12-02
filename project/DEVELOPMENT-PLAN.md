@@ -306,17 +306,18 @@ Approved typography direction:
 - Montserrat: headings/navigation
 - Open Sans: body
 
-Color palette:
+Color palette (implemented):
 
-- Agent-selected, subject to contrast validation.
-- Minimum two colors.
-- Should communicate snow, mountains, outdoors, and reliability without looking like a generic winter template.
+- Forest `#142d2a` for navigation, hero panels, and primary actions.
+- Warm snow `#f3f0e7` and paper `#fbfaf6` for readable light surfaces.
+- Rust `#dd8055` for accent actions and markers; dark rust `#713e29` for text on light surfaces.
+- Moss `#718e7c` and muted ink `#5d6b63` for supporting detail.
 
-Do not select colors solely by aesthetic preference. Test contrast before implementation.
+The palette prioritizes dark/light contrast and uses rust with text labels rather than as the only state indicator. Contrast still requires a final independent accessibility audit.
 
 ## 13. Image strategy
 
-Use a small number of high-value images rather than filling the site with large photographs.
+Use original lightweight SVG artwork rather than filling every card with large photographs.
 
 Rules:
 
@@ -327,6 +328,8 @@ Rules:
 - Lazy-load non-critical images.
 - Use meaningful alt text.
 - Avoid decorative images with unnecessary alt text.
+- `images/ridge.svg` is original decorative mountain artwork; the favicon is also a local SVG.
+- Resort cards reuse the small illustration as decoration rather than implying a verified photograph of each individual resort.
 
 The supplied course context explicitly states the 125 kB per-image threshold and requires optimized images. fileciteturn1file4
 
@@ -585,3 +588,12 @@ Stop and ask the student before making a decision if:
 - The request asks the agent to create the prohibited W05 wireframe or submit-ready site-plan content.
 
 Otherwise, make reasonable implementation decisions and document them.
+
+## 24. Implemented architecture snapshot
+
+- The three primary pages are `index.html`, `resorts.html`, and `planning.html`; `form.html` displays the planning form result and is not in the primary navigation.
+- `data/resorts.json` is fetched by the resort explorer and the result page. Figures are approximate planning references and are not live operational data.
+- `scripts/navigation.js` handles the responsive menu; `scripts/resorts.js`, `scripts/storage.js`, and `scripts/modal.js` handle the explorer; `scripts/form.js` scores and displays submitted preferences; `scripts/main.js` handles shared footer dates.
+- `styles/normalize.css`, `styles/small.css`, and `styles/larger.css` contain the reset, mobile-first system, and larger-screen rules.
+- The design avoids third-party runtime libraries and raster photos. Google Fonts are the only remote visual dependency.
+- Serve the folder over HTTP for JSON fetch support; direct `file://` previews do not support the required fetch workflow.
