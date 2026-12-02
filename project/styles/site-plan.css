@@ -260,7 +260,7 @@ a:focus-visible {
 .section-intro {
   max-width: 46rem;
   margin-top: .8rem;
-  color: var(--muted);
+  color: var(--forest-soft);
 }
 
 .name-card {
@@ -281,7 +281,7 @@ a:focus-visible {
 .name-card > p:last-child {
   max-width: 44rem;
   margin-top: .4rem;
-  color: var(--muted);
+  color: var(--forest-soft);
   font-size: .88rem;
 }
 
@@ -311,7 +311,7 @@ a:focus-visible {
   padding: .9rem 1rem;
   border: 1px solid var(--line);
   background: var(--snow);
-  color: var(--muted);
+  color: var(--forest-soft);
   font-size: .8rem;
 }
 
@@ -349,7 +349,7 @@ a:focus-visible {
 
 .scenario-card p {
   margin-top: .55rem;
-  color: var(--muted);
+  color: var(--forest-soft);
   font-size: .8rem;
 }
 
@@ -393,7 +393,7 @@ a:focus-visible {
 
 .color-card p {
   margin-top: .3rem;
-  color: var(--muted);
+  color: var(--forest-soft);
   font-size: .76rem;
   line-height: 1.5;
 }
@@ -452,7 +452,7 @@ a:focus-visible {
 
 .type-label code {
   margin: 0;
-  color: var(--muted);
+  color: var(--forest-soft);
   font-size: .6rem;
 }
 
@@ -475,7 +475,7 @@ a:focus-visible {
 .type-note,
 .font-fallback {
   margin-top: .65rem;
-  color: var(--muted);
+  color: var(--forest-soft);
   font-size: .75rem;
 }
 
