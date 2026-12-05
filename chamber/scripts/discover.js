@@ -53,7 +53,9 @@ function createPlaceCard(place) {
     image.alt = place.imageAlt;
     image.width = 300;
     image.height = 200;
-    image.loading = "lazy";
+    const isLcpImage = place.id === places[0].id;
+    image.loading = isLcpImage ? "eager" : "lazy";
+    image.fetchPriority = isLcpImage ? "high" : "auto";
     image.decoding = "async";
 
     const caption = document.createElement("figcaption");
@@ -90,4 +92,5 @@ updateVisitMessage();
 
 if (placeGrid) {
     placeGrid.replaceChildren(...places.map(createPlaceCard));
+    placeGrid.setAttribute("aria-busy", "false");
 }

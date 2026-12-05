@@ -1,5 +1,6 @@
 .discover-layout {
     display: grid;
+    font-family: Arial, Helvetica, sans-serif;
     grid-template-areas:
         "sidebar"
         "content";
@@ -25,6 +26,10 @@
     margin: 0;
 }
 
+#visitMessage {
+    min-height: 3em;
+}
+
 .discover-content {
     grid-area: content;
     min-width: 0;
@@ -35,6 +40,8 @@
 }
 
 .place-grid {
+    min-height: 100vh;
+    min-height: 100svh;
     display: grid;
     grid-template-areas:
         "hagia-sophia"
