@@ -36,14 +36,25 @@ if (menuToggle && nav) {
 }
 
 if (darkModeToggle) {
-    const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+    let savedDarkMode = false;
+    try {
+        savedDarkMode = localStorage.getItem('darkMode') === 'true';
+    } catch (error) {
+        savedDarkMode = false;
+        console.warn('Dark mode preference could not be read from browser storage.', error);
+    }
+
     darkModeToggle.checked = savedDarkMode;
     document.body.classList.toggle('dark-mode', savedDarkMode);
 
     darkModeToggle.addEventListener('change', () => {
         const isDarkMode = darkModeToggle.checked;
         document.body.classList.toggle('dark-mode', isDarkMode);
-        localStorage.setItem('darkMode', String(isDarkMode));
+        try {
+            localStorage.setItem('darkMode', String(isDarkMode));
+        } catch (error) {
+            console.warn('Dark mode preference could not be saved in browser storage.', error);
+        }
     });
 }
 

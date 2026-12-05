@@ -1,39 +1,93 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const sidebar = document.querySelector('.sidebar');
-  const visitMessage = document.getElementById('visitMessage');
+import places from "../data/discover.mjs";
 
-  // Check if localStorage is supported
-  if (typeof Storage !== "undefined") {
-      // Get the current date in milliseconds
-      const currentDate = Date.now();
+const placeGrid = document.querySelector("#place-grid");
+const visitMessage = document.querySelector("#visitMessage");
+const dayInMilliseconds = 24 * 60 * 60 * 1000;
 
-      // Check if this is the user's first visit
-      if (!localStorage.getItem("lastVisit")) {
-          visitMessage.textContent = "Welcome! Let us know if you have any questions.";
-      } else {
-          // Get the last visit date from localStorage
-          const lastVisit = parseInt(localStorage.getItem("lastVisit"));
+function updateVisitMessage() {
+    if (!visitMessage) {
+        return;
+    }
 
-          // Calculate the time difference in milliseconds
-          const timeDifference = currentDate - lastVisit;
+    const now = Date.now();
+    let message = "Welcome! Let us know if you have any questions.";
 
-          // Calculate the number of days
-          const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+    try {
+        const storedVisit = localStorage.getItem("lastVisit");
+        const previousVisit = storedVisit === null || storedVisit.trim() === ""
+            ? Number.NaN
+            : Number(storedVisit);
 
-          // Display appropriate message based on the time difference
-          if (daysDifference === 1) {
-              visitMessage.textContent = `You last visited 1 day ago.`;
-          } else if (daysDifference < 1) {
-              visitMessage.textContent = `Back so soon! Awesome!`;
-          } else {
-              visitMessage.textContent = `You last visited ${daysDifference} days ago.`;
-          }
-      }
+        if (Number.isFinite(previousVisit) && previousVisit >= 0) {
+            const elapsed = Math.max(0, now - previousVisit);
+            const daysSinceVisit = Math.floor(elapsed / dayInMilliseconds);
 
-      // Save the current date in localStorage for future visits
-      localStorage.setItem("lastVisit", currentDate.toString());
-  } else {
-      // If localStorage is not supported, provide a fallback message
-      visitMessage.textContent = "LocalStorage is not supported on this browser.";
-  }
-});
+            if (daysSinceVisit === 0) {
+                message = "Back so soon! Awesome!";
+            } else if (daysSinceVisit === 1) {
+                message = "You last visited 1 day ago.";
+            } else {
+                message = `You last visited ${daysSinceVisit} days ago.`;
+            }
+        }
+
+        localStorage.setItem("lastVisit", String(now));
+    } catch (error) {
+        console.warn("Visitor history could not be saved in browser storage.", error);
+    }
+
+    visitMessage.textContent = message;
+}
+
+function createPlaceCard(place) {
+    const card = document.createElement("article");
+    card.className = "place-card";
+    card.dataset.placeId = place.id;
+
+    const heading = document.createElement("h3");
+    heading.textContent = place.name;
+
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = new URL(`../images/${place.image}`, import.meta.url).href;
+    image.alt = place.imageAlt;
+    image.width = 300;
+    image.height = 200;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const caption = document.createElement("figcaption");
+    const sourceLink = document.createElement("a");
+    sourceLink.href = place.imageSource;
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener noreferrer";
+    sourceLink.textContent = `Photo: ${place.photographer} (${place.imageLicense})`;
+
+    const imageEdit = document.createElement("span");
+    imageEdit.textContent = "Resized and converted to WebP.";
+    caption.append(sourceLink, imageEdit);
+    figure.append(image, caption);
+
+    const address = document.createElement("address");
+    address.textContent = place.address;
+
+    const description = document.createElement("p");
+    description.textContent = place.description;
+
+    const learnMoreButton = document.createElement("button");
+    learnMoreButton.className = "learn-more";
+    learnMoreButton.type = "button";
+    learnMoreButton.textContent = "Learn More";
+    learnMoreButton.addEventListener("click", () => {
+        window.open(place.learnMoreUrl, "_blank", "noopener,noreferrer");
+    });
+
+    card.append(heading, figure, address, description, learnMoreButton);
+    return card;
+}
+
+updateVisitMessage();
+
+if (placeGrid) {
+    placeGrid.replaceChildren(...places.map(createPlaceCard));
+}

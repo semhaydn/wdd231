@@ -1,0 +1,228 @@
+.discover-layout {
+    display: grid;
+    grid-template-areas:
+        "sidebar"
+        "content";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 1320px;
+    padding: 1rem;
+}
+
+.discover-sidebar {
+    grid-area: sidebar;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    background: var(--primary);
+    color: var(--surface);
+}
+
+.discover-sidebar h1 {
+    margin: 0 0 0.75rem;
+}
+
+.discover-sidebar p {
+    margin: 0;
+}
+
+.discover-content {
+    grid-area: content;
+    min-width: 0;
+}
+
+.discover-content > h2 {
+    margin: 0 0 1rem;
+}
+
+.place-grid {
+    display: grid;
+    grid-template-areas:
+        "hagia-sophia"
+        "topkapi-palace"
+        "galata-tower"
+        "basilica-cistern"
+        "dolmabahce-palace"
+        "grand-bazaar"
+        "maidens-tower"
+        "suleymaniye-mosque";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.place-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgb(31 41 51 / 8%);
+}
+
+.place-card[data-place-id="hagia-sophia"] { grid-area: hagia-sophia; }
+.place-card[data-place-id="topkapi-palace"] { grid-area: topkapi-palace; }
+.place-card[data-place-id="galata-tower"] { grid-area: galata-tower; }
+.place-card[data-place-id="basilica-cistern"] { grid-area: basilica-cistern; }
+.place-card[data-place-id="dolmabahce-palace"] { grid-area: dolmabahce-palace; }
+.place-card[data-place-id="grand-bazaar"] { grid-area: grand-bazaar; }
+.place-card[data-place-id="maidens-tower"] { grid-area: maidens-tower; }
+.place-card[data-place-id="suleymaniye-mosque"] { grid-area: suleymaniye-mosque; }
+
+.place-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+}
+
+.place-card figure {
+    margin: 0 0 0.75rem;
+}
+
+.place-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 0.35rem;
+    object-fit: cover;
+    transition: transform 180ms ease;
+}
+
+.place-card figcaption {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.place-card figcaption a {
+    color: var(--secondary);
+}
+
+.place-card address {
+    margin-bottom: 0.65rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.place-card > p {
+    margin: 0 0 1rem;
+}
+
+.learn-more {
+    min-height: 44px;
+    margin-top: auto;
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--primary);
+    border-radius: 0.35rem;
+    background: var(--primary);
+    color: var(--surface);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.learn-more:hover {
+    background: var(--secondary);
+}
+
+.learn-more:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.dark-mode .discover-sidebar,
+.dark-mode .place-card {
+    border-color: var(--dark-border);
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+.dark-mode .place-card figcaption,
+.dark-mode .place-card address {
+    color: #d3dde1;
+}
+
+.dark-mode .place-card figcaption a {
+    color: #8ed9d0;
+}
+
+.dark-mode .learn-more {
+    border-color: var(--accent);
+    color: var(--dark-text);
+}
+
+@media (max-width: 640px) {
+    .discover-layout {
+        grid-template-areas:
+            "sidebar"
+            "content";
+    }
+
+    .place-grid {
+        grid-template-areas:
+            "hagia-sophia"
+            "topkapi-palace"
+            "galata-tower"
+            "basilica-cistern"
+            "dolmabahce-palace"
+            "grand-bazaar"
+            "maidens-tower"
+            "suleymaniye-mosque";
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    .discover-layout {
+        grid-template-areas: "sidebar content";
+        grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .place-grid {
+        grid-template-areas:
+            "hagia-sophia topkapi-palace"
+            "galata-tower basilica-cistern"
+            "dolmabahce-palace grand-bazaar"
+            "maidens-tower suleymaniye-mosque";
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1025px) {
+    .discover-layout {
+        grid-template-areas: "sidebar content";
+        grid-template-columns: minmax(14rem, 1fr) minmax(0, 3fr);
+        gap: 2rem;
+        padding: 2rem;
+    }
+
+    .discover-sidebar {
+        align-self: start;
+    }
+
+    .place-grid {
+        grid-template-areas:
+            "hagia-sophia topkapi-palace galata-tower"
+            "basilica-cistern dolmabahce-palace grand-bazaar"
+            "maidens-tower suleymaniye-mosque .";
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .place-card:hover img {
+        transform: scale(1.02);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .place-card img {
+        transition: none;
+    }
+}

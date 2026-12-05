@@ -14,14 +14,15 @@
     <meta property="og:url" content="https://semhaydn.github.io/wdd231/chamber/discover.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/medium.css" media="(min-width: 768px)">
     <link rel="stylesheet" href="styles/larger.css" media="(min-width: 1200px)">
     <link rel="stylesheet" href="styles/dark-mode.css">
+    <link rel="stylesheet" href="styles/discover.css">
     <script src="scripts/site.js" defer></script>
-    <script src="scripts/discover.js" defer></script>
+    <script type="module" src="scripts/discover.js"></script>
 </head>
 <body>
     <header>
@@ -47,21 +48,14 @@
             <button id="menu-toggle" class="menu-icon" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">☰</button>
         </div>
     </header>
-    <main>
-        <section class="sidebar" aria-labelledby="discover-title">
+    <main class="discover-layout">
+        <aside class="discover-sidebar" aria-labelledby="discover-title">
             <h1 id="discover-title">Discover Istanbul</h1>
-            <p id="visitMessage"></p>
-        </section>
-        <section class="main-content" aria-labelledby="gallery-title">
-            <h2 id="gallery-title">Places and experiences around Istanbul</h2>
-            <div class="image-gallery">
-                <img src="images/discover-image.webp" alt="Galata Tower and ferries along the Bosphorus in Istanbul" width="1600" height="1043" loading="lazy">
-                <img src="images/discover-image2.webp" alt="Maiden's Tower on the Bosphorus at sunset" width="1600" height="1067" loading="lazy">
-                <img src="images/discover-image3.webp" alt="Historic red tram on an Istanbul street beside Turkish flags" width="900" height="1600" loading="lazy">
-                <img src="images/discover-image4.webp" alt="Bosphorus Bridge and Istanbul neighborhoods from a hillside" width="1067" height="1600" loading="lazy">
-                <img src="images/discover-image5.webp" alt="Ortaköy Mosque beside the Bosphorus" width="1067" height="1600" loading="lazy">
-                <img src="images/discover-image6.webp" alt="Istanbul's Bosphorus Bridge and city skyline illuminated at night" width="1600" height="1067" loading="lazy">
-            </div>
+            <p id="visitMessage" aria-live="polite"></p>
+        </aside>
+        <section class="discover-content" aria-labelledby="places-title">
+            <h2 id="places-title">Places of Interest</h2>
+            <div id="place-grid" class="place-grid" aria-live="polite"></div>
         </section>
     </main>
     <footer>
