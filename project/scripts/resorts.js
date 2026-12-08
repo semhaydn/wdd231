@@ -12,6 +12,7 @@ const loadError = document.querySelector("#load-error");
 const dialog = document.querySelector("#resort-dialog");
 const savedList = document.querySelector("#saved-list");
 const savedEmpty = document.querySelector("#saved-empty");
+const storageStatus = document.querySelector("#storage-status");
 
 let allResorts = [];
 let favoriteIds = [];
@@ -120,7 +121,10 @@ function updateFavorite(resortId, shouldSave) {
   favoriteIds = shouldSave
     ? [...new Set([...favoriteIds, resortId])]
     : favoriteIds.filter((id) => id !== resortId);
-  saveFavoriteIds(favoriteIds);
+  const wasSaved = saveFavoriteIds(favoriteIds);
+  storageStatus.textContent = wasSaved
+    ? ""
+    : "Your shortlist is available during this visit, but this browser could not save it for your next visit.";
   applyFilters();
   renderSavedResorts();
 }
