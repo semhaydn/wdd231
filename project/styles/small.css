@@ -780,6 +780,8 @@ h2 {
   z-index: 1;
   bottom: .75rem;
   left: .9rem;
+  padding: .2rem .4rem;
+  background: var(--forest);
   color: var(--snow);
   font-family: var(--font-display);
   font-size: .62rem;
