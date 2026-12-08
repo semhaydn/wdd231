@@ -125,6 +125,7 @@ function updateFavorite(resortId, shouldSave) {
   storageStatus.textContent = wasSaved
     ? ""
     : "Your shortlist is available during this visit, but this browser could not save it for your next visit.";
+  storageStatus.hidden = wasSaved;
   applyFilters();
   renderSavedResorts();
 }
