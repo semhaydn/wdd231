@@ -596,8 +596,8 @@ h2 {
   font-size: .68rem;
 }
 
-.video-placeholder {
-  color: #ffb88f !important;
+.footer-meta .video-placeholder {
+  color: #ffb88f;
 }
 
 .video-placeholder strong {
@@ -650,6 +650,21 @@ h2 {
 
 .page-hero-stamp {
   display: none;
+}
+
+.planning-hero-art {
+  display: block;
+  width: min(100%, 16rem);
+  height: auto;
+  flex: 0 1 16rem;
+  align-self: center;
+}
+
+@media (max-width: 42rem) {
+  .planning-hero-art {
+    width: min(65%, 12rem);
+    margin-inline: auto;
+  }
 }
 
 .explorer-section {
