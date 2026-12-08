@@ -156,8 +156,8 @@ a:focus-visible {
 }
 
 .hero-summary {
-  max-width: 43rem !important;
-  margin-top: 1.3rem !important;
+  max-width: 43rem;
+  margin-top: 1.3rem;
   color: #e2e8df;
   font-size: 1.03rem;
 }
@@ -165,7 +165,7 @@ a:focus-visible {
 .hero-meta {
   display: grid;
   gap: .8rem;
-  margin-top: 2rem !important;
+  margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid rgb(243 240 231 / 25%);
 }

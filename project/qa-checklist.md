@@ -1,14 +1,14 @@
 # Final project evidence checklist
 
-Statuses describe the evidence available in this repository; they do not imply a browser, validator, or Lighthouse audit was run.
+Evidence updated after browser and validator checks against the current GitHub `main` baseline plus the uncommitted fixes in this workspace. The latest local patch has not been pushed.
 
 | Requirement | File / evidence | Status | Notes |
 |---|---|---|---|
 | Three primary pages | `index.html`, `resorts.html`, `planning.html` | Implemented | `form.html` is an additional result page and is not in primary navigation. |
-| Semantic HTML | All four HTML pages | Implemented; review pending | Landmarks, headings, lists, forms, buttons, and links use native semantics. |
-| Responsive navigation | `scripts/navigation.js`, `styles/small.css`, `styles/larger.css` | Implemented; browser test pending | Small-screen menu exposes `aria-expanded`; wide layout is horizontal. |
+| Semantic HTML | All five HTML pages | Browser/validator verified | Nu HTML Checker reports zero errors and informational warnings on every page. 88 static internal links and fragments resolve. |
+| Responsive navigation | `scripts/navigation.js`, `styles/small.css`, `styles/larger.css` | Browser-tested | Mobile menu opens, closes with Escape, and restores focus; tablet and desktop navigation is visible. |
 | Wayfinding | Primary page navigation links | Implemented | Each primary page uses `aria-current="page"` and a distinct visual state. |
-| Fetch API | `scripts/resorts.js`, `scripts/form.js` | Browser-tested | Both data consumers check `response.ok`; resort fetch success and a simulated 503 error were tested. |
+| Fetch API | `scripts/resorts.js`, `scripts/form.js` | Browser-tested | Both data consumers succeed with local JSON and show useful fallback messages for simulated HTTP 503 responses. |
 | `async` / `await` | `scripts/resorts.js`, `scripts/form.js` | Implemented | Used for resort data loading. |
 | `try` / `catch` | `scripts/resorts.js`, `scripts/form.js` | Implemented | Errors are logged and surfaced in-page. |
 | 15+ dynamic items | `data/resorts.json`, `scripts/resorts.js` | Browser-tested | All 18 JSON records rendered as resort cards. |
@@ -23,16 +23,16 @@ Statuses describe the evidence available in this repository; they do not imply a
 | ES modules | Page script tags and `scripts/` | Implemented | `type="module"` scripts and explicit imports/exports. |
 | HTML form and validation | `planning.html` | Browser-tested | Empty required fields blocked submission; valid preferences submitted without personal data. |
 | Form result page | `form.html`, `scripts/form.js` | Browser-tested | Four submitted choices were shown and three scored resort matches rendered. |
-| Unique SEO metadata | All four HTML pages | Implemented | Unique title and description, author, Open Graph metadata, favicon. |
-| Optimized images | `images/ridge.svg`, `images/favicon.svg` | Implemented | Original local SVGs; no raster assets. Verify transfer size in DevTools. |
-| Accessibility / contrast | HTML and CSS | Partially tested; WAVE not run | Visible focus styles, labels, status regions, reduced-motion handling, keyboard controls, and selected text-pair contrast checks. |
-| Responsive widths | `styles/small.css`, `styles/larger.css` | Browser smoke-tested | No horizontal overflow at 320, 375, 768, 1024, 1200, and 1280 px; homepage and explorer were visually reviewed. |
-| Page-transfer budget under 500 kB | Local assets and remote Google Fonts | Locally estimated; deployment check pending | All local web assets total about 88 kB; cold-cache deployed transfer should still be confirmed because Google Fonts are remote. |
+| Unique SEO metadata | All five HTML pages | Implemented; locally verified | Each page has an absolute HTTPS `og:url` and the 1200×630 social image; the image loads in the browser. |
+| Images | `images/` and `data/resorts.json` | Browser-tested | Homepage and planning hero artwork loads; all 18 resort-card image references load; the wireframe artwork is unchanged. |
+| Accessibility / contrast | HTML and CSS | Axe/browser-tested | Axe reports zero violations on all five pages at 375, 768, 1024, and 1366 px. Explorer/result rust text and image-backed hero labels exceed AA; focus indicators use contrasting forest/snow colors. WAVE was not run. |
+| Responsive widths | `styles/small.css`, `styles/larger.css` | Browser-tested | No horizontal overflow on all five pages at 320, 375, 768, 1024, and 1366 px; navigation, hero imagery, and focus states were visually checked. |
+| Page-transfer budget under 500 kB | Local assets and remote Google Fonts | Not fully measured | Project files total about 170 kB; deployed per-page transfer and remote Google Fonts are not included in that figure. |
 | Attribution and data caveat | Footers, `planning.html#sources`, `readme.md` | Implemented; source verification pending | Artwork is original; numeric data is approximate. Verify operator URLs and figures. |
 | Demonstration video | Every page footer | Student action required | Replace the visible placeholder with the student's actual 3–5 minute video URL. |
-| HTML/CSS validation | HTML and CSS files | Not run | Run W3C HTML/CSS validation before final submission. |
-| JavaScript console | Project scripts | Browser smoke-tested | Successful navigation, data, modal, storage, and form workflows had no page errors; review the deployed console. |
-| WAVE and Lighthouse | Deployed site | Not run | Student should run accessibility and mobile/desktop Lighthouse audits. |
-| GitHub Pages | Repository deployment | Student action required | Confirm paths, fetch behavior, and final deployed URL. |
+| HTML/CSS validation | HTML and CSS files | Verified with limitations | Nu reports zero HTML errors; tinycss2 reports zero stylesheet parse errors. The W3C CSS validator returned HTTP 500, so its validation remains unverified. |
+| JavaScript console | Project scripts | Browser-tested | Search, filters, sorting, favorites, dialog, navigation, and form workflows passed without unexpected page errors; simulated 503 errors were logged and handled. |
+| WAVE and Lighthouse | Local browser | Partially verified | Axe-core 4.10.3 was run locally; WAVE was not run, and no Lighthouse CLI/DevTools audit runner was available. |
+| GitHub Pages | Repository deployment | Pending publish | Latest local fixes are uncommitted and therefore are not yet on the live site. |
 | Site plan and wireframes | `site-plan.html` | Created; student review required | Includes the W05 site-plan sections and mobile/wide home-page wireframes; confirm course submission expectations. |
 | Final Canvas submission | Course submission | Student action required | Submit the project and required evidence. |

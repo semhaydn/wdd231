@@ -48,6 +48,9 @@
     right: max(2rem, calc((100vw - var(--content)) / 2));
     bottom: 2.5rem;
     width: min(46vw, 36rem);
+  }
+
+  .hero-art {
     opacity: .8;
   }
 
@@ -281,6 +284,9 @@
     right: 2rem;
     bottom: 2rem;
     width: min(36vw, 26rem);
+  }
+
+  .hero-art {
     opacity: .58;
   }
 }
