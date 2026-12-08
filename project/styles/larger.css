@@ -155,7 +155,7 @@
   }
 
   .page-hero-stamp span:first-child {
-    color: var(--rust);
+    color: #ffb88f;
     font-size: 1.2rem;
     font-weight: 700;
   }
