@@ -15,6 +15,7 @@
   <path d="m230 365 76 74-76-28-63 50zM610 310l93 102-93-42-67 58zM1030 370l73 73-73-27-58 45z" fill="#dce5dc"/>
   <path d="M0 565 205 455 390 560 590 420 790 565 1000 455 1200 560V630H0Z" fill="#0d211e"/>
   <path d="M86 96h16l-8-28z" fill="#d9875a"/>
+  <rect x="64" y="52" width="760" height="326" fill="#142d2a"/>
   <text x="128" y="101" fill="#f3f1e9" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="3">A FIELD GUIDE TO THE CARPATHIANS</text>
   <text x="86" y="210" fill="#f7f5ef" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">A Romanian</text>
   <text x="86" y="286" fill="#d9875a" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">Ski Guide</text>

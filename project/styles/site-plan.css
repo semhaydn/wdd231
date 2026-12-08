@@ -4,8 +4,10 @@
   --snow: #f3f0e7;
   --paper: #fbfaf6;
   --rust: #dd8055;
+  --rust-light: #ffb88f;
   --rust-dark: #713e29;
   --muted: #5d6b63;
+  --text-secondary: var(--forest-soft);
   --line: #c9d0c8;
   --display: "Montserrat", Arial, sans-serif;
   --body: "Open Sans", "Segoe UI", sans-serif;
@@ -133,7 +135,7 @@ a:focus-visible {
 }
 
 .eyebrow {
-  color: #ffb88f;
+  color: var(--rust-light);
 }
 
 .section-kicker {
@@ -220,7 +222,7 @@ a:focus-visible {
 }
 
 .contents-panel a {
-  text-decoration-color: var(--rust);
+  text-decoration-color: var(--rust-dark);
   text-decoration-thickness: 1px;
 }
 
@@ -266,7 +268,7 @@ a:focus-visible {
 .name-card {
   margin-top: 1rem;
   padding: 1.2rem;
-  border-left: 4px solid var(--rust);
+  border-left: 4px solid var(--rust-dark);
   background: var(--snow);
 }
 
@@ -393,7 +395,7 @@ a:focus-visible {
 
 .color-card p {
   margin-top: .3rem;
-  color: var(--forest-soft);
+  color: var(--text-secondary);
   font-size: .76rem;
   line-height: 1.5;
 }
@@ -552,7 +554,7 @@ a:focus-visible {
 }
 
 .plan-footer-note .section-kicker {
-  color: #ffb88f;
+  color: var(--rust-light);
 }
 
 .plan-footer-note h2 {
@@ -569,7 +571,7 @@ a:focus-visible {
 .return-link {
   display: inline-block;
   margin-top: 1rem;
-  color: #ffb88f;
+  color: var(--rust-light);
   font-family: var(--display);
   font-size: .75rem;
   font-weight: 700;

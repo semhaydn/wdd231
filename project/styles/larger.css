@@ -32,7 +32,11 @@
 
   .primary-nav a[aria-current="page"] {
     box-shadow: inset 0 -2px var(--rust);
-    color: #ffb88f;
+    color: var(--rust-light);
+  }
+
+  .primary-nav a[aria-current="page"]:focus-visible {
+    box-shadow: inset 0 -2px var(--rust), 0 0 0 3px var(--snow);
   }
 
   .home-hero {
@@ -158,7 +162,7 @@
   }
 
   .page-hero-stamp span:first-child {
-    color: #ffb88f;
+    color: var(--rust-light);
     font-size: 1.2rem;
     font-weight: 700;
   }
